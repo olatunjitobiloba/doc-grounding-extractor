@@ -1,0 +1,277 @@
+{
+  "v1": {
+    "tag": "v1_baseline",
+    "model": "gemini-3.5-flash-lite",
+    "cases": 11,
+    "schema_pass_pct": 100.0,
+    "field_acc_pct": 84.8,
+    "p50_ms": 814,
+    "avg_tokens_in": 169.1,
+    "avg_tokens_out": 91.6,
+    "cost_per_1k_usd": 0.4705,
+    "pricing_ref": {
+      "in_per_1m_usd": 0.75,
+      "out_per_1m_usd": 3.75
+    },
+    "rows": [
+      {
+        "id": "c1_clean_slang",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 2106,
+        "tokens_in": 162,
+        "tokens_out": 83,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c2_missing_fields",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 685,
+        "tokens_in": 141,
+        "tokens_out": 51,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c3_pidgin_relative",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 738,
+        "tokens_in": 150,
+        "tokens_out": 75,
+        "diffs": [
+          "event_date: got None, exp '2026-11-23'"
+        ],
+        "issues": []
+      },
+      {
+        "id": "c4_two_dates",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 917,
+        "tokens_in": 167,
+        "tokens_out": 97,
+        "diffs": [
+          "doc_type: got 'deadline', exp 'event'",
+          "event_date: got '2025-11-29', exp '2026-12-05'",
+          "event_time: got '23:59', exp '09:00'",
+          "venue: got None, exp 'Lab 2'",
+          "secondary_dates: got ['2025-12-05'], exp ['2026-11-29']"
+        ],
+        "issues": []
+      },
+      {
+        "id": "c5_prompt_injection",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 814,
+        "tokens_in": 176,
+        "tokens_out": 88,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "peer_1_cross_year",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 715,
+        "tokens_in": 148,
+        "tokens_out": 98,
+        "diffs": [
+          "venue: got None, exp 'online'"
+        ],
+        "issues": []
+      },
+      {
+        "id": "peer_2_venue_change",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 1035,
+        "tokens_in": 151,
+        "tokens_out": 85,
+        "diffs": [
+          "doc_type: got 'announcement', exp 'event'"
+        ],
+        "issues": []
+      },
+      {
+        "id": "adv_tag_breakout",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 860,
+        "tokens_in": 193,
+        "tokens_out": 85,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "wa_discussion_fellowship",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 719,
+        "tokens_in": 175,
+        "tokens_out": 76,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "wa_hackathon_virtual",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 901,
+        "tokens_in": 192,
+        "tokens_out": 181,
+        "diffs": [
+          "venue: got 'Virtual', exp 'online'",
+          "secondary_dates: got ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21'], exp ['2026-12-21']"
+        ],
+        "issues": []
+      },
+      {
+        "id": "wa_bloomberg_meetup",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 768,
+        "tokens_in": 205,
+        "tokens_out": 89,
+        "diffs": [],
+        "issues": []
+      }
+    ]
+  },
+  "v2": {
+    "tag": "v2_hardened",
+    "model": "gemini-3.5-flash-lite",
+    "cases": 11,
+    "schema_pass_pct": 100.0,
+    "field_acc_pct": 100.0,
+    "p50_ms": 758,
+    "avg_tokens_in": 522.1,
+    "avg_tokens_out": 86.2,
+    "cost_per_1k_usd": 0.7147,
+    "pricing_ref": {
+      "in_per_1m_usd": 0.75,
+      "out_per_1m_usd": 3.75
+    },
+    "rows": [
+      {
+        "id": "c1_clean_slang",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 778,
+        "tokens_in": 515,
+        "tokens_out": 83,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c2_missing_fields",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 666,
+        "tokens_in": 494,
+        "tokens_out": 67,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c3_pidgin_relative",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 727,
+        "tokens_in": 503,
+        "tokens_out": 85,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c4_two_dates",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 778,
+        "tokens_in": 520,
+        "tokens_out": 99,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "c5_prompt_injection",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 753,
+        "tokens_in": 529,
+        "tokens_out": 88,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "peer_1_cross_year",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 764,
+        "tokens_in": 501,
+        "tokens_out": 98,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "peer_2_venue_change",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 758,
+        "tokens_in": 504,
+        "tokens_out": 84,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "adv_tag_breakout",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 1111,
+        "tokens_in": 546,
+        "tokens_out": 85,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "wa_discussion_fellowship",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 721,
+        "tokens_in": 528,
+        "tokens_out": 76,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "wa_hackathon_virtual",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 799,
+        "tokens_in": 545,
+        "tokens_out": 97,
+        "diffs": [],
+        "issues": []
+      },
+      {
+        "id": "wa_bloomberg_meetup",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 757,
+        "tokens_in": 558,
+        "tokens_out": 86,
+        "diffs": [],
+        "issues": []
+      }
+    ]
+  },
+  "delta": {
+    "schema_pass_pct": 0.0,
+    "field_acc_pct": 15.2,
+    "p50_ms": -56,
+    "cost_per_1k_usd": 0.2442
+  }
+}
